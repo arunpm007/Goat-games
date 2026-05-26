@@ -1,0 +1,289 @@
+/* ─── Asosa Section — cyberpunk game showcase ─── */
+
+.asosa {
+  position: relative;
+  background: var(--bg-base);
+  border-top: 1px solid var(--lime-hairline);
+  overflow: hidden;
+}
+
+.asosa-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 100px 80px;
+}
+
+/* Header row */
+.asosa-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 56px;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.asosa-heading {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-top: 10px;
+}
+
+.asosa-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.asosa-link {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+.asosa-link:hover { color: var(--lime); }
+
+/* ── Body: side-by-side ── */
+.asosa-body {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .asosa-body { grid-template-columns: 1fr; }
+  .asosa-wrapper { padding: 80px 24px; }
+}
+
+/* ── Left ── */
+.asosa-left {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cyberpunk canvas frame */
+.video-placeholder {
+  position: relative;
+  width: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1px solid rgba(200,220,68,0.22);
+  box-shadow:
+    0 0 40px rgba(200,220,68,0.07),
+    0 0 0 1px rgba(200,220,68,0.04),
+    inset 0 0 0 1px rgba(0,0,0,0.5);
+}
+
+.video-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(0,0,0,0.12);
+}
+
+.video-play-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--lime);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px var(--lime-glow), 0 0 60px rgba(200,220,68,0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.video-play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 40px var(--lime-glow), 0 0 80px rgba(200,220,68,0.3);
+}
+
+.video-play-icon {
+  color: #0a0a0a;
+  font-size: 20px;
+  margin-left: 4px;
+}
+
+.video-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+}
+
+.video-live-dot {
+  color: var(--lime);
+  margin-right: 4px;
+  animation: neon-flicker 3s ease infinite;
+}
+
+.video-watch-link {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--lime);
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid var(--lime-hairline);
+  padding-bottom: 2px;
+  transition: border-color 0.2s ease;
+}
+.video-watch-link:hover { border-color: var(--lime); }
+
+/* Stat strip below canvas */
+.asosa-stat-row {
+  display: flex;
+  border: 1px solid var(--lime-hairline);
+  border-top: none;
+}
+
+.asosa-stat {
+  flex: 1;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-right: 1px solid var(--lime-hairline);
+  background: #080808;
+}
+.asosa-stat:last-child { border-right: none; }
+
+.asosa-stat-val {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--lime);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.asosa-stat-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ── Right ── */
+.asosa-right {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 6px;
+}
+
+.asosa-lore {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  min-height: 5.5em;
+}
+
+/* CTA card */
+.asosa-cta-card {
+  padding: 28px;
+  background: #0a0a0a;
+  border: 1px solid var(--lime-hairline);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+.asosa-cta-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--lime), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.asosa-cta-card:hover { border-color: rgba(200,220,68,0.35); }
+.asosa-cta-card:hover::before { opacity: 1; }
+
+.asosa-cta-label {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.asosa-cta-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.asosa-cta-features {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.asosa-feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.asosa-feature-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--lime);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--lime-glow);
+}
+
+.asosa-play-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Quick links */
+.asosa-quick-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.asosa-quick-link {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color 0.2s;
+}
+.asosa-quick-link:hover { color: var(--lime); }

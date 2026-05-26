@@ -1,0 +1,295 @@
+/* ─── Hero — cinematic full-bleed layout ─── */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  background:
+    /* Cinematic vault chamber — zoomed +10% & anchored to bring the painted
+       platform closer to camera while preserving corridor depth. */
+    url('/vault-bg.png') center 60% / 110% no-repeat,
+    var(--bg-void);
+  background-color: var(--bg-void);
+}
+
+/* ════════════════════════════════════════════════
+   3D SCENE — full bleed, text overlays on top
+════════════════════════════════════════════════ */
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ════════════════════════════════════════════════
+   ATMOSPHERIC OVERLAY — light shadow pocket behind text
+   (background image already supplies most of the darkness)
+════════════════════════════════════════════════ */
+.hero-atmo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    /* Soft radial dark zone behind text area for readability */
+    radial-gradient(
+      ellipse 56% 52% at 22% 50%,
+      rgba(2,3,3,0.45) 0%,
+      rgba(4,6,4,0.24) 38%,
+      transparent 76%
+    ),
+    /* Gentle horizontal fall-off */
+    linear-gradient(
+      90deg,
+      rgba(3,5,4,0.34) 0%,
+      rgba(4,6,4,0.18) 22%,
+      transparent 52%
+    ),
+    /* Subtle top + bottom vignette */
+    linear-gradient(
+      180deg,
+      rgba(2,3,3,0.32) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(2,3,3,0.38) 100%
+    );
+}
+
+/* ════════════════════════════════════════════════
+   CORNER BRACKETS — very subtle
+════════════════════════════════════════════════ */
+.hero-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  z-index: 22;
+  pointer-events: none;
+}
+.hero-corner--tl { top: 16px; left: 16px;    border-top: 1px solid rgba(200,220,68,0.22); border-left:   1px solid rgba(200,220,68,0.22); }
+.hero-corner--tr { top: 16px; right: 16px;   border-top: 1px solid rgba(200,220,68,0.22); border-right:  1px solid rgba(200,220,68,0.22); }
+.hero-corner--bl { bottom: 16px; left: 16px;   border-bottom: 1px solid rgba(200,220,68,0.22); border-left:  1px solid rgba(200,220,68,0.22); }
+.hero-corner--br { bottom: 16px; right: 16px;  border-bottom: 1px solid rgba(200,220,68,0.22); border-right: 1px solid rgba(200,220,68,0.22); }
+
+/* ════════════════════════════════════════════════
+   LEFT CONTENT OVERLAY
+════════════════════════════════════════════════ */
+.hero-content {
+  position: absolute;
+  left: clamp(36px, 4.5vw, 72px);
+  top: 50%;
+  transform: translateY(-46%);
+  z-index: 10;
+  max-width: clamp(300px, 34vw, 500px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 36px;
+}
+
+/* Minimal status line */
+.hero-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(200,220,68,0.45);
+}
+
+.hero-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 6px var(--lime-glow);
+  animation: badge-pulse 2.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* Cycle indicator — lime mono uppercase, sits between status and headline */
+.hero-cycle {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: var(--lime);
+  text-transform: uppercase;
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+/* Headline */
+.hero-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  line-height: 0.92;
+}
+
+.hero-hl-white,
+.hero-hl-lime {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+.hero-hl-white {
+  color: var(--text-primary);
+  font-size: clamp(56px, 7.8vw, 108px);
+}
+
+.hero-hl-lime {
+  color: var(--lime);
+  /* Visibly larger than "Collect." / "Trade." per cinematic emphasis */
+  font-size: clamp(72px, 10.0vw, 138px);
+  text-shadow:
+    0 0 36px rgba(200,220,68,0.50),
+    0 0 78px rgba(200,220,68,0.20);
+}
+
+/* Sub copy */
+.hero-sub {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  max-width: 420px;
+}
+
+/* CTAs */
+.hero-ctas {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.hero-cta-primary { font-size: 12px; padding: 13px 26px; }
+
+/* Live counter */
+.hero-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(200,220,68,0.78);
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 8px rgba(200,220,68,0.80);
+  animation: badge-pulse 1.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* Stats row — bold lime values per reference image */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(200,220,68,0.16);
+}
+
+.hero-stat { display: flex; flex-direction: column; gap: 4px; }
+
+.hero-stat-val {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--lime);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 20px rgba(200,220,68,0.30);
+}
+
+.hero-stat-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.20em;
+  color: rgba(200,220,68,0.55);
+  text-transform: uppercase;
+}
+
+.hero-stat-div {
+  width: 1px; height: 36px;
+  background: rgba(200,220,68,0.18);
+  flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════════════
+   BOTTOM DATA TERMINAL
+════════════════════════════════════════════════ */
+.hero-terminal {
+  position: absolute;
+  bottom: 28px;
+  left: 36px;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  max-width: 580px;
+  overflow: hidden;
+}
+
+.hero-terminal-prompt {
+  color: var(--lime);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.hero-terminal-text {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.07em;
+  color: rgba(200,220,68,0.28);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ════════════════════════════════════════════════
+   BOTTOM-RIGHT SUPPLY TAG
+════════════════════════════════════════════════ */
+.hero-supply {
+  position: absolute;
+  bottom: 28px;
+  right: 36px;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(200,220,68,0.45);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.hero-supply-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--lime);
+  opacity: 0.60;
+}
+
+/* ════════════════════════════════════════════════
+   HAIRLINE BOTTOM
+════════════════════════════════════════════════ */
+.hero-hairline {
+  position: absolute;
+  bottom: 0;
+  left: 80px; right: 80px;
+  height: 1px;
+  background: var(--lime-hairline);
+  z-index: 22;
+}

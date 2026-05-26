@@ -1,0 +1,529 @@
+.shelf {
+  position: relative;
+  background: #080808;
+  border-top: 1px solid var(--lime-hairline);
+  overflow: hidden;
+}
+
+/* Subtle perspective grid behind the pack scene */
+.shelf::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  width: 120%;
+  height: 45%;
+  background-image:
+    linear-gradient(rgba(200,220,68,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,220,68,0.04) 1px, transparent 1px);
+  background-size: 64px 48px;
+  transform: perspective(500px) rotateX(50deg);
+  transform-origin: bottom center;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 70%);
+}
+
+.shelf-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 80px 80px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.shelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.shelf-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.shelf-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.shelf-live-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--lime);
+  background: rgba(200, 220, 68, 0.08);
+  border: 1px solid rgba(200, 220, 68, 0.3);
+  border-radius: 2px;
+  padding: 3px 8px;
+  text-transform: uppercase;
+  box-shadow: 0 0 10px rgba(200, 220, 68, 0.12);
+  animation: neon-flicker 5s infinite;
+}
+
+.shelf-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.shelf-qty {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--lime-hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.shelf-qty button {
+  width: 36px;
+  height: 36px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 18px;
+  font-weight: 400;
+  transition: background 0.15s, color 0.15s;
+}
+.shelf-qty button:hover {
+  background: rgba(200, 220, 68, 0.1);
+  color: var(--lime);
+}
+
+.shelf-qty span {
+  width: 40px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+}
+
+.shelf-price {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--lime);
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 20px rgba(200,220,68,0.4);
+}
+
+.shelf-buy {
+  font-size: 12px;
+  padding: 12px 24px;
+}
+
+/* Main 3-col layout */
+.shelf-main {
+  display: grid;
+  grid-template-columns: 260px 1fr 220px;
+  gap: 24px;
+  height: 500px;
+  background: #0a0a0a;
+  border: 1px solid rgba(200,220,68,0.18);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(200,220,68,0.04),
+    0 0 40px rgba(200,220,68,0.05);
+}
+
+/* Corner bracket accents */
+.shelf-main::before,
+.shelf-main::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(200,220,68,0.4);
+  border-style: solid;
+  z-index: 10;
+  pointer-events: none;
+}
+.shelf-main::before {
+  top: 6px; left: 6px;
+  border-width: 1px 0 0 1px;
+}
+.shelf-main::after {
+  bottom: 6px; right: 6px;
+  border-width: 0 1px 1px 0;
+}
+
+/* Canvas */
+.shelf-canvas-wrap {
+  height: 100%;
+  position: relative;
+}
+
+/* Left card panel */
+.shelf-card-panel {
+  border-right: 1px solid var(--lime-hairline);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-detail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-detail-art {
+  flex: 0 0 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-art-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,220,68,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,220,68,0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.card-detail-level {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 28px;
+  height: 28px;
+  background: var(--lime);
+  color: #0A0A0A;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-detail-info {
+  flex: 1;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-detail-rarity {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.card-detail-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.card-detail-faction {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.card-detail-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.card-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-stat-icon {
+  font-size: 10px;
+  color: var(--lime);
+  width: 12px;
+  flex-shrink: 0;
+}
+
+.card-stat-key {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.card-stat-bar {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.card-stat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--lime-deep), var(--lime));
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.card-stat-fill.mana {
+  background: linear-gradient(90deg, #80893A, #C8A34D);
+}
+
+.card-stat-val {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-primary);
+  width: 22px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.card-detail-abilities {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ability-pill {
+  padding: 6px 8px;
+  background: rgba(200,220,68,0.05);
+  border: 1px solid var(--lime-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.ability-name {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--lime);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.ability-desc {
+  font-size: 10px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.card-panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+  color: var(--text-dim);
+}
+
+.card-panel-empty-icon {
+  font-size: 32px;
+  color: var(--lime-hairline);
+}
+
+.card-panel-empty p {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* Right info panel */
+.shelf-info-panel {
+  border-left: 1px solid var(--lime-hairline);
+  padding: 20px 16px;
+}
+
+.shelf-info-card {
+  height: 100%;
+  border: 1px solid var(--lime-hairline);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.3s ease;
+  background: rgba(255,255,255,0.015);
+}
+
+.sip-rarity {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.sip-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.sip-faction-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  background: rgba(200,220,68,0.08);
+  border: 1px solid var(--lime-hairline);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--lime);
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+.sip-divider {
+  height: 1px;
+  background: var(--lime-hairline);
+}
+
+.sip-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sip-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sip-stat span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.sip-stat strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--lime);
+  letter-spacing: -0.01em;
+}
+
+.sip-idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+}
+
+.sip-idle-icon {
+  font-size: 28px;
+  color: var(--lime-hairline);
+}
+
+.sip-idle-text {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.8;
+}
+
+/* Bottom stats bar */
+.shelf-bottom {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--lime-hairline);
+  margin-bottom: 40px;
+}
+
+.shelf-bottom-dot {
+  color: var(--lime);
+}
+
+/* Callout cards */
+.shelf-callouts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.shelf-callout {
+  padding: 28px 24px;
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.shelf-callout::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lime), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.shelf-callout:hover {
+  border-color: rgba(200,220,68,0.22);
+  background: #0d0d0f;
+}
+
+.shelf-callout:hover::before {
+  opacity: 1;
+}
+
+.shelf-callout-icon {
+  font-size: 28px;
+  color: var(--lime);
+}
+
+.shelf-callout-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.shelf-callout-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}

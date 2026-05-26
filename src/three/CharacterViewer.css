@@ -1,0 +1,188 @@
+/* ─── CharacterViewer — needle.tools-style 360° showcase ─── */
+
+.cv-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ─── Loading bar ─── */
+.cv-loader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px 24px;
+  pointer-events: none;
+}
+
+.cv-loader-bar {
+  height: 2px;
+  background: var(--lime);
+  box-shadow: 0 0 10px var(--lime-glow);
+  transition: width 0.12s ease;
+  border-radius: 1px;
+}
+
+.cv-loader-text {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: var(--lime);
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ─── DRAG TO ROTATE hint ─── */
+.cv-hint {
+  position: absolute;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  background: rgba(10, 10, 10, 0.7);
+  border: 1px solid var(--lime-hairline);
+  border-radius: 40px;
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--lime);
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  animation: hint-pulse 3s ease-in-out infinite;
+}
+
+.cv-hint-icon {
+  color: var(--lime);
+  display: flex;
+  align-items: center;
+}
+
+.cv-hint--gone {
+  opacity: 0;
+  transform: translateX(-50%) translateY(12px);
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.9; }
+  50%       { opacity: 0.5; }
+}
+
+/* ─── Character info strip at bottom ─── */
+.cv-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: linear-gradient(to top, rgba(10,10,10,0.85) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.cv-info-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cv-info-name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.cv-info-sub {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: var(--lime);
+  text-transform: uppercase;
+}
+
+.cv-info-right {
+  display: flex;
+  gap: 20px;
+}
+
+.cv-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cv-stat span {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.cv-stat strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--lime);
+  letter-spacing: -0.02em;
+}
+
+/* ─── Needle-style axis labels ─── */
+.cv-axis {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: rgba(200, 220, 68, 0.25);
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.cv-axis--front {
+  bottom: 68px;
+  left: 24px;
+}
+
+.cv-axis--right {
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: right center;
+}
+
+/* ─── Crosshair center dot (needle.tools style) ─── */
+.cv-wrap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(200, 220, 68, 0.15);
+  pointer-events: none;
+  z-index: 5;
+}

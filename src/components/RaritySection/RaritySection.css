@@ -1,0 +1,332 @@
+/* ─── Rarity Showcase Section ─── */
+
+.rarity-section {
+  position: relative;
+  padding: 120px 80px;
+  background: #070707;
+  overflow: hidden;
+}
+
+/* Decorative top line */
+.rarity-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 80px;
+  right: 80px;
+  height: 1px;
+  background: var(--lime-hairline);
+}
+
+.rarity-wrapper {
+  max-width: 1440px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header row */
+.rarity-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 64px;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.rarity-heading {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 64px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  color: var(--text-primary);
+  margin-top: 12px;
+}
+
+.rarity-header-stats {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.rarity-stat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 20px;
+  border: 1px solid var(--lime-hairline);
+  background: rgba(200,220,68,0.04);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.rarity-stat-n {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--lime);
+  letter-spacing: -0.02em;
+}
+
+/* ── Card grid ── */
+.rarity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+@media (max-width: 1100px) {
+  .rarity-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+  .rarity-grid { grid-template-columns: 1fr; }
+  .rarity-section { padding: 80px 24px; }
+}
+
+/* ── Individual rarity card ── */
+.rarity-card {
+  position: relative;
+  padding: 0;
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.06);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.rarity-card:hover {
+  border-color: var(--tier-color, var(--lime));
+  transform: translateY(-4px);
+  z-index: 2;
+  box-shadow: 0 16px 48px var(--tier-glow, var(--lime-glow));
+}
+
+/* Corner brackets — light up on hover */
+.rarity-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--tier-color, rgba(200,220,68,0.3));
+  border-style: solid;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 4;
+}
+.rarity-card:hover .rarity-corner { opacity: 1; }
+
+.rarity-corner--tl { top: 6px; left: 6px;  border-width: 1px 0 0 1px; }
+.rarity-corner--tr { top: 6px; right: 6px; border-width: 1px 1px 0 0; }
+.rarity-corner--bl { bottom: 6px; left: 6px;  border-width: 0 0 1px 1px; }
+.rarity-corner--br { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+
+/* Holographic shimmer layer */
+.rarity-holo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    rgba(200,220,68,0.06) 0%,
+    rgba(0,255,200,0.04) 25%,
+    rgba(200,80,255,0.04) 50%,
+    rgba(0,180,255,0.06) 75%,
+    rgba(200,220,68,0.04) 100%
+  );
+  background-size: 300% 300%;
+  animation: holo-shift 4s ease infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Art placeholder ── */
+.rarity-art {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rarity-art-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(0,0,0,0.95) 0%,
+    color-mix(in srgb, var(--tier-color) 12%, #050505) 100%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.rarity-card:hover .rarity-art-bg {
+  opacity: 0.8;
+}
+
+.rarity-art-icon {
+  position: relative;
+  z-index: 2;
+  font-size: 64px;
+  color: var(--tier-color, var(--lime));
+  opacity: 0.35;
+  text-shadow: 0 0 40px var(--tier-glow, rgba(200,220,68,0.4));
+  transition: opacity 0.3s, transform 0.3s;
+  user-select: none;
+}
+.rarity-card:hover .rarity-art-icon {
+  opacity: 0.65;
+  transform: scale(1.1);
+  text-shadow: 0 0 60px var(--tier-glow);
+}
+
+.rarity-art-code {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--tier-color, var(--lime));
+  opacity: 0.5;
+  z-index: 3;
+}
+
+/* Scan line animation on hover */
+.rarity-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.rarity-scan::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tier-color, var(--lime)), transparent);
+  opacity: 0.6;
+  animation: scan-sweep 2s ease-in-out infinite;
+}
+@keyframes scan-sweep {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+
+/* ── Content area ── */
+.rarity-content {
+  padding: 20px 20px 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.rarity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.rarity-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  opacity: 0.9;
+}
+
+.rarity-count {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+/* Probability bar */
+.rarity-prob-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.rarity-prob-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.rarity-prob-value {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--tier-color, var(--lime));
+  letter-spacing: -0.02em;
+}
+
+.rarity-bar-track {
+  position: relative;
+  height: 3px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: visible;
+  margin-bottom: 16px;
+}
+
+.rarity-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rarity-bar-tick {
+  position: absolute;
+  top: -2px;
+  width: 1px;
+  height: 7px;
+  background: rgba(255,255,255,0.12);
+  transform: translateX(-50%);
+}
+
+.rarity-desc {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* Footnote */
+.rarity-footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 48px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.rarity-fn-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--lime);
+  flex-shrink: 0;
+  opacity: 0.5;
+}
