@@ -7,7 +7,6 @@ import { useGLTF, ContactShadows, Environment } from '@react-three/drei'
 import { EffectComposer, Bloom, ChromaticAberration, Noise } from '@react-three/postprocessing'
 import { BlendFunction } from 'postprocessing'
 import * as THREE from 'three'
-// @ts-ignore: side-effect CSS import without type declarations
 import './CharacterViewer.css'
 
 // ─────────────────────────────────────────────────────────────────────────────
